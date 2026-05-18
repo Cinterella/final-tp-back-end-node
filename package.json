@@ -1,0 +1,12 @@
+{
+  "name": "techlab-tp-back-end-node",
+  "version": "1.0.0",
+  "description": "Proyecto, ABM de productos - Backend Node.js Talento Tech",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
