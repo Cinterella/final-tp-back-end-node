@@ -23,29 +23,31 @@ Operaciones disponibles:
 ## Instalación
 
 ```bash
-git clone https://github.com/TU_USUARIO/techlab-tp-back-end-node.git
+git clone https://github.com/Cinterella/techlab-tp-back-end-node.git
 cd techlab-tp-back-end-node
 ```
 
 ### USO
+
 Listar todos los productos: 
-```npm run start GET products```
+`npm run start GET products`
 
 Obtener un producto por id: 
-```npm run start GET products/<id>```
-    Ejemplo: ```npm run start GET products/1```
+`npm run start GET products/<id>`
+    Ejemplo: `npm run start GET products/1`
 
 Crear un producto: 
-```npm run start POST products <title> <price> <category>```
+`npm run start POST products <title> <price> <category>`
     Ejemplo: npm run start POST products T-Shirt-Rex 300 remeras
     Si el título tiene espacios, usá comillas:
-    ```npm run start POST products "T Shirt Rex" 300 remeras```
+    `npm run start POST products "T Shirt Rex" 300 remeras`
 
 Eliminar un producto 
-```npm run start DELETE products/<id>```
-    Ejemplo: ```npm run start DELETE products/1```
+`npm run start DELETE products/<id>`
+    Ejemplo: `npm run start DELETE products/1`
 
 ### Estructura del proyecto
+
 ```bash
 techlab-tp-back-end-node/
 ├── src/
@@ -60,7 +62,9 @@ Nota: Fake Store API es una API de prueba. Las operaciones POST y DELETE simulan
 ```
 
 #### Manejo de errores
+
 El programa valida argumentos y responde con mensajes donde:
+
 - Faltan argumentos
 - El Método o recurso no es soportado
 - Tiene Id inválido o inexistente
@@ -68,4 +72,5 @@ El programa valida argumentos y responde con mensajes donde:
 - Errores de red o HTTP de la API
 
 ## Licencia
+
 ISC
