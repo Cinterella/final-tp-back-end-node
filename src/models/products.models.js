@@ -1,6 +1,6 @@
 import fs from 'fs/promises';
 import path from 'path';
-//import {app} from '../firebase.data.js';
+import {app} from '../data/firebase.data.js';
 
 //const __dirname = import.meta.dirname;
 const productsFilePath = path.join(process.cwd(), 'src', 'data', 'products.data.json');

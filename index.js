@@ -1,10 +1,10 @@
 console.log("Servidor Express iniciado");
-//console.log("Escuchando en el puerto 3000");
-
-import productsRouter from "../src/routes/products.routes.js";
+import 'dotenv/config';
+import productsRouter from "./src/routes/products.routes.js";
+import loginRoute from "./src/routes/auth.routes.js"
 import express from 'express';
 import cors from 'cors';
-//import dotenv from 'dotenv/config';
+import { authentication } from './src/middleware/authentication.js';
 
 const app = express();
 
@@ -31,8 +31,20 @@ app.use(cors({
     allowedHeaders: ["Content-Type", "Authorization"]
 }));
 
+app.use(express.json());
+
+app.use((req, res, next) => {
+    console.log(`Datos recibidos: ${req.method} ${req.url}`);
+    next();
+})
+
+app.use("/auth", loginRoute)
+
+//puedo usar la autenticación acá
+//app.use(authentication);
+
 app.get("/ping", (req, res) => {
-  res.send("pong");
+  res.send("pong").status(200);
 });
 
 app.get("/HTML", (req, res) => {
@@ -62,7 +74,13 @@ app.get("/item/:id", (req, res) => {
     res.send(`Devolviendo el item con ID: ${itemId}`);   
 });
 
+// Antes de acceder a las rutas, llamo a la fn de autenticación. 
+// Antes de acceder a las rutas de producto necesito tener un token
+//app.use(authentication, productsRouter);
+
 app.use(productsRouter);
+
+
 //app.use("/API", productsRouter);
 
 app.use(function(req, res, next) {

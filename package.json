@@ -4,13 +4,16 @@
   "description": "Proyecto, ABM de productos - Backend Node.js Talento Tech",
   "type": "module",
   "scripts": {
-    "start": "node src/index.js"
+    "start": "node index.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
     "cors": "^2.8.6",
-    "express": "^5.2.1"
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "firebase": "^12.16.0",
+    "jsonwebtoken": "^9.0.3"
   }
 }
