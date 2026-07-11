@@ -1,135 +1,96 @@
-const API_PRODUCTS = 'https://fakestoreapi.com/products'
+console.log("Servidor Express iniciado");
+//console.log("Escuchando en el puerto 3000");
 
-async function getProducts() {
-    const response = await fetch(API_PRODUCTS)
+import productsRouter from "../src/routes/products.routes.js";
+import express from 'express';
+import cors from 'cors';
+//import dotenv from 'dotenv/config';
 
-    if(!response.ok) {
-        throw new Error(`Error al obtener los productos: ${response.status}`)
-    }
+const app = express();
 
-    return response.json()
-}
+// miMiddleware para permitir CORS
+/*
+app.use((req, res, next) => {
+    res.header("Access-Control-Allow-Origin", "http://example.com");
+    res.header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE");
+    res.header("Access-Control-Allow-Headers", "Content-Type, Authorization");
+    res.header("Access-Control-Allow-Credentials", "true");
+    next();
+});
+*/
 
-async function getProductById(id) {
-    const response = await fetch(`${API_PRODUCTS}/${id}`)
-    if (!response.ok) { 
-        if(response.status === 404) {
-            throw new Error(`Producto con id: ${id} no encontrado`)
-        }
-        throw new Error(`Error al obtener el producto: ${response.status}`)
-    }
-    return response.json()
-}
-
-async function createProduct({ title, price, category}) {
-    const response = await fetch(API_PRODUCTS, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ title, price, category }),
-    })
-
-    if (!response.ok) {
-        throw new Error(`Error al crear el producto: ${response.status}`)
-    }
-
-    return response.json()
-}
-
-async function deleteProductById(id) {
-    const response = await fetch(`${API_PRODUCTS}/${id}`, {
-        method: 'DELETE',
-    })
-    if (!response.ok) {
-        if (response.status === 404){
-            throw new Error(`Producto con id: ${id} no encontrado`)
-        }
-        throw new Error(`Error al eliminar el producto: ${response.status}`)
-    }
-
-    return response.json()
-}
-
-async function main() {
-    const [method, resourcePath, title, priceStr, category] = process.argv.slice(2)
-
-    if(!method || !resourcePath) {
-        console.error('Ejemplo de uso: npm run start -- GET products')
-        console.error('Ejemplo de uso: npm run start -- GET products/1')
-        console.error('Ejemplo de uso: npm run start -- POST products <title> <price> <category>')
-        console.error('Ejemplo de uso: npm run start -- DELETE products/<id>')
-
-        process.exit(1)
-    }
-
-    const parts = resourcePath.split('/')
-    const resource = parts[0]?.toLowerCase()
-    const productId = parts[1]
-
-    const httpMethod = method.toUpperCase()
-    if(resource !== 'products'){
-        console.error("Recurso no soportado. Usá 'products'")
-        process.exit(1)
-    }
-    if (httpMethod !== 'GET' && httpMethod !== 'POST' && httpMethod !== 'DELETE') {
-        console.error("Método no soportado. Usá 'GET', 'POST' o 'DELETE'")
-        process.exit(1)
-    }
-
-    let id 
-    if(productId !== undefined) {
-        id = Number(productId)
-        if(!Number.isInteger(id) || id < 1) {
-            console.error('El id de producto debe ser mayor o igual a 1')
-            process.exit(1)
-        }
-    }
-
-    let price
-    if (httpMethod === 'POST') {
-        if (productId !== undefined) {
-            console.error('POST no usa id en la ruta. Usá: POST products <title> <price> <category>')
-            process.exit(1)
-        }
-        if (!title || !priceStr || !category) {
-            console.error('Ejemplo: npm run start -- POST products T-Shirt-Rex 300 remeras')
-            process.exit(1)
-        }
-        price = Number(priceStr)
-        if (!Number.isFinite(price) || price <= 0) {
-            console.error('El precio debe ser un número mayor a 0')
-            process.exit(1)
-        }
-    }
-
-    if (httpMethod === 'DELETE') {
-        if (productId === undefined) {
-            console.error('DELETE requiere id. Usá: npm run start -- DELETE products/<id>')
-            process.exit(1)
-        }
-    }
-
-    try {
-        if (httpMethod === 'POST') {
-            const product = await createProduct({ title, price, category })
-            console.log(`************************************************\nNuevo producto creado correctamente\n************************************************`)
-            console.log(JSON.stringify(product, null, 2))
-        } else if (httpMethod === 'DELETE') {
-            const product = await deleteProductById(id)
-            console.log(`************************************************\nProducto eliminado correctamente (id: ${id})\n************************************************`)
-            console.log(JSON.stringify(product, null, 2))
-        } else if(productId !== undefined) {
-            const product = await getProductById(id)
-            console.log(`************************************************\nDetalle de producto con (id: ${id})\n************************************************`)
-            console.log(JSON.stringify(product, null, 2))
+app.use(cors({
+    origin: (origin, callback) => {
+        if (!origin || origin === `http://localhost:${PORT}`) {
+            callback(null, true);
         } else {
-            const products = await getProducts()
-            console.log(`************************************************\nLista completa de productos\n************************************************`)
-            console.log(JSON.stringify(products, null, 2))
+            callback(new Error("No permitido por CORS"));
         }
-    } catch (error) {
-        console.error('No se pudo completar la operación:', error.message)
-        process.exit(1)
-    }
-}
+    },
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    allowedHeaders: ["Content-Type", "Authorization"]
+}));
 
-main()
+app.get("/ping", (req, res) => {
+  res.send("pong");
+});
+
+app.get("/HTML", (req, res) => {
+  res.send("<h1>Hola mundo desde HTML</h1>").status(200);
+});
+
+app.get("/JSON", (req, res) => {
+    res.send({
+        productos: [
+            {nombre: "agua", precio: 1000},
+            {nombre: "yerba", precio: 2500}
+        ]
+    }).status(200)
+});
+
+app.get("/items", (req, res) => {
+    const category = req.query.category;
+    const price = req.query.price;
+    res.send(`Categoría: ${category}, Precio: ${price}`);
+});
+
+app.get("/item/:id", (req, res) => {
+    const itemId = req.params.id;
+    if (isNaN(itemId)) {
+        return res.status(400).send("ID inválido");
+    }
+    res.send(`Devolviendo el item con ID: ${itemId}`);   
+});
+
+app.use(productsRouter);
+//app.use("/API", productsRouter);
+
+app.use(function(req, res, next) {
+    res.status(404)
+    res.send('ruta no encontrada');
+});
+
+const PORT = 3000;
+app.listen(PORT, () => {
+    console.log(`Servidor corriendo en http://localhost:${PORT}`);
+});
+
+
+// TO DO
+/* revisar qué obtengo al hacer GET con Postman a http://localhost:3000/API/products
+revisar qué obtengo al hacer GET con Postman a http://localhost:3000/ping
+revisar qué obtengo al hacer GET con Postman a http://localhost:3000/HTML
+revisar qué obtengo al hacer GET con Postman a http://localhost:3000/items?category=verduras&price=100
+revisar qué obtengo al hacer GET con Postman a http://localhost:3000/item/123
+revisar qué obtengo al hacer GET con Postman a http://localhost:3000/JSON
+revisar qué obtengo al hacer GET con Postman a http://localhost:3000/endpoint-que-no-existe 
+
+Los modelos no deben contener la logica de negocio. 
+Su función es  simplemente gestionar los datos.
+
+LOS VIDEOS SE ENCUENTRAN EN DISCORD > EN RECURSOS Y GRABACIONES 
+
+
+
+*/
+

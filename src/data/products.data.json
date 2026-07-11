@@ -1,0 +1,72 @@
+[
+    {
+        "id": 1,
+        "nombre": "Smartphome Samsung",
+        "categoria": "electronica",
+        "precio": 1000,
+        "stock": 15
+    },
+    {
+        "id": 2,
+        "nombre": "Zapatillas deportivas",
+        "categoria": "ropa",
+        "precio": 99.99,
+        "stock": 5
+    },
+    {
+        "id": 3,
+        "nombre": "Notebook Lenovo",
+        "categoria": "electronica",
+        "precio": 850.00,
+        "stock": 8
+    },
+    {
+        "id": 4,
+        "nombre": "Auriculares Bluetooth",
+        "categoria": "electronica",
+        "precio": 45.50,
+        "stock": 30
+    },
+    {
+        "id": 5,
+        "nombre": "Campera de invierno",
+        "categoria": "ropa",
+        "precio": 120.00,
+        "stock": 12
+    },
+    {
+        "id": 6,
+        "nombre": "Remera básica algodón",
+        "categoria": "ropa",
+        "precio": 25.99,
+        "stock": 50
+    },
+    {
+        "id": 7,
+        "nombre": "Mouse inalámbrico",
+        "categoria": "electronica",
+        "precio": 18.75,
+        "stock": 40
+    },
+    {
+        "id": 8,
+        "nombre": "Teclado mecánico",
+        "categoria": "electronica",
+        "precio": 75.00,
+        "stock": 20
+    },
+    {
+        "id": 9,
+        "nombre": "Jean clásico",
+        "categoria": "ropa",
+        "precio": 65.00,
+        "stock": 18
+    },
+    {
+        "id": 10,
+        "nombre": "Smart TV 43 pulgadas",
+        "categoria": "electronica",
+        "precio": 420.00,
+        "stock": 6
+    }
+]
