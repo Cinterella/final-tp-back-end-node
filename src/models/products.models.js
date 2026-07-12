@@ -1,25 +1,83 @@
-import fs from 'fs/promises';
-import path from 'path';
-import {app} from '../data/firebase.data.js';
+import {
+    collection,
+    doc,
+    getDocs,
+    getDoc,
+    addDoc,
+    setDoc,
+    updateDoc,
+    deleteDoc,
+    query,
+    where
+} from "firebase/firestore";
+import { db } from "../data/firebase.data.js";
 
-//const __dirname = import.meta.dirname;
-const productsFilePath = path.join(process.cwd(), 'src', 'data', 'products.data.json');
-console.log("path", productsFilePath)
-export async function readProductsFile() {
-    try {
-        const data = await fs.readFile(productsFilePath, 'utf-8');
-        return JSON.parse(data);
-    } catch (error) {
-        console.error('Error al leer el archivo de productos:', error);
-        return [];
+export async function readDocuments(collectionName) {
+    const colRef = collection(db, collectionName);
+    const snapshot = await getDocs(colRef);
+
+    return snapshot.docs.map((docSnap) => ({
+        id: docSnap.id,
+        ...docSnap.data()
+    }));
+}
+
+export async function readDocument(collectionName, id) {
+    const docRef = doc(db, collectionName, id);
+    const snapshot = await getDoc(docRef);
+
+    if (!snapshot.exists()) {
+        return null;
     }
+
+    return {
+        id: snapshot.id,
+        ...snapshot.data()
+    };
 }
 
-export async function getAllProducts() {
-    return await readProductsFile();    
+export async function createDocument(collectionName, data) {
+    const colRef = collection(db, collectionName);
+    const docRef = await addDoc(colRef, data);
+
+    return {
+        id: docRef.id,
+        ...data
+    };
 }
 
-export async function getProductById(id){
-    const products = await readProductsFile();
-    return products.find(product => product.id == id);
+export async function setDocument(collectionName, id, data) {
+    const docRef = doc(db, collectionName, id);
+    await setDoc(docRef, data);
+
+    return {
+        id,
+        ...data
+    };
+}
+
+export async function updateDocument(collectionName, id, data) {
+    const docRef = doc(db, collectionName, id);
+    await updateDoc(docRef, data);
+
+    return {
+        id,
+        ...data
+    };
+}
+
+export async function deleteDocument(collectionName, id) {
+    const docRef = doc(db, collectionName, id);
+    return await deleteDoc(docRef);
+}
+
+export async function queryDocumentsByStatus(collectionName, status) {
+    const colRef = collection(db, collectionName);
+    const q = query(colRef, where("status", "==", status));
+    const snapshot = await getDocs(q);
+
+    return snapshot.docs.map((docSnap) => ({
+        id: docSnap.id,
+        ...docSnap.data()
+    }));
 }

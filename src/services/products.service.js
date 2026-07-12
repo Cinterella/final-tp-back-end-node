@@ -1,6 +1,4 @@
-//import { getAllProducts, getProductById } from "../controllers/products.controllers";
-//import { getAllProducts, getProductById} from "../models/products.models.js";
-import { readDocuments, readDocument, createDocument, updateDocument, deleteDocument } from "../models/firestore.models.js";
+import { readDocuments, readDocument, createDocument, updateDocument, deleteDocument } from "../models/products.models.js";
 
 export const createProductService = async (producto) => {
     return await createDocument("productos", producto)
@@ -15,7 +13,6 @@ export const updateProductService = async (id, data) => {
 }
 
 export const getProductByIdService = async (id) => {
-    //return await getProductById(id);
     return await readDocument("productos", id);
 };
 

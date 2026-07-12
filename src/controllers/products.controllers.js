@@ -21,7 +21,6 @@ export const getAllProducts = async (req, res) => {
     try {
         const categoryQuery = req.query.categoria;
         const priceQuery = req.query.precio;
-        //let price = undefined;
         const products = await getProductsByFilters({ categoria: categoryQuery, precio: priceQuery});
 
         if (products.length === 0) {
@@ -35,15 +34,12 @@ export const getAllProducts = async (req, res) => {
 };
 
 export const createProduct = async (req, res) => {
-    //const id = req.body.id;
     const producto = req.body.producto
     if(!producto){
         return res.status(400).json({ message: 'Información de producto es requerida'})
     }
     try {
         const nuevoProducto = await createProductService(producto);
-        //const id = await createProductService(producto);
-        //producto.id = id;
         res.status(200).json(producto);
     } catch (error) {
         console.log(error);
@@ -71,7 +67,7 @@ export const updateProduct = async (req, res) => {
 export const deleteProduct = async (req, res) => {
     try {
         const id = req.params.id;
-        console.log("Eliminando el producto", id)
+        console.log("Eliminando el producto:", id)
         if (!id) {
             return res.status(400).json({ message: 'ID del producto es requerido' })
         }
