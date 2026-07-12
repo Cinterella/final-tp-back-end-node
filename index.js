@@ -7,13 +7,6 @@ import loginRoutes from "./src/routes/auth.routes.js";
 const app = express();
 
 app.use(cors({
-    /* origin: (origin, callback) => {
-        if (!origin || origin === `http://localhost:${PORT}`) {
-            callback(null, true);
-        } else {
-            callback(new Error("No permitido por CORS"));
-        }
-    }, */
     origin: ["*"],
     methods: ["GET", "POST", "PUT", "DELETE"],
     allowedHeaders: ["Content-Type", "Authorization"]
