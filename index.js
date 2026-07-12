@@ -26,7 +26,7 @@ app.use((req, res, next) => {
     next();
 })
 
-app.use(loginRoutes);
+app.use("/auth", loginRoutes);
 
 app.use("/api", productsRouter);
 
