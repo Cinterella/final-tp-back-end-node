@@ -68,12 +68,21 @@ export const deleteProduct = async (req, res) => {
     try {
         const id = req.params.id;
         console.log("Eliminando el producto:", id)
+
         if (!id) {
             return res.status(400).json({ message: 'ID del producto es requerido' })
         }
+
+        const product = await getProductByIdService(id);
+
+        if (!product) {
+            return res.status(404).json({ message: 'Producto no encontrado' })
+        }
+
         await deleteProductService(id);
-        res.status(200).json({ message: "Producto eliminado" })
+        return res.status(200).json({ message: "Producto eliminado" })
     } catch (error) {
-        res.status(500).json({ message: 'Error al elimninar el producto' })
+        console.log(error);
+        return res.status(500).json({ message: 'Error al eliminar el producto' })
     }
 }
